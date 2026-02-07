@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Rose Day Sonal 🌹</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(#2b000f,#000);
+  color:white;
+  overflow:hidden;
+}
+
+/* Slides */
+.slide{
+  width:100vw;
+  height:100vh;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+.slide.active{display:flex;}
+
+/* Card */
+.card{
+  background:rgba(255,255,255,0.08);
+  padding:30px;
+  border-radius:22px;
+  backdrop-filter:blur(10px);
+  box-shadow:0 0 45px rgba(255,77,109,0.45);
+  max-width:360px;
+}
+
+/* Glowing Name */
+.glow{
+  color:#ff4d6d;
+  text-shadow:
+    0 0 5px #ff4d6d,
+    0 0 15px #ff4d6d,
+    0 0 30px #ff1e50;
+  animation:glowPulse 2s infinite alternate;
+}
+@keyframes glowPulse{
+  from{opacity:0.7;}
+  to{opacity:1;}
+}
+
+/* Buttons */
+button{
+  margin-top:20px;
+  padding:10px 26px;
+  border:none;
+  border-radius:25px;
+  background:#ff4d6d;
+  color:white;
+  font-size:15px;
+  cursor:pointer;
+}
+button:hover{background:#ff1e50;}
+
+/* Rose */
+.rose{
+  font-size:70px;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  from{transform:scale(1);}
+  to{transform:scale(1.15);}
+}
+
+/* Heartbeat */
+.heart{
+  font-size:45px;
+  color:#ff4d6d;
+  animation:heartbeat 1.4s infinite;
+}
+@keyframes heartbeat{
+  0%{transform:scale(1);}
+  25%{transform:scale(1.2);}
+  40%{transform:scale(1);}
+  60%{transform:scale(1.15);}
+  100%{transform:scale(1);}
+}
+
+/* Photos */
+.photos img{
+  width:100%;
+  border-radius:16px;
+  margin:10px 0;
+}
+
+/* Typewriter */
+.typewriter{
+  font-size:18px;
+  color:#ffd6df;
+  min-height:24px;
+}
+
+/* Quote */
+.quote{
+  font-style:italic;
+  opacity:0.9;
+  line-height:1.6;
+}
+
+/* Falling roses */
+.petal{
+  position:absolute;
+  top:-20px;
+  font-size:20px;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+.music-note{
+  font-size:12px;
+  opacity:0.7;
+  margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Slide 1 -->
+<div class="slide active">
+  <div class="card">
+    <h1>Happy Rose Day <span class="glow">Sonal</span> 🌹</h1>
+    <div class="rose">🌹</div>
+    <p class="typewriter" id="missText"></p>
+    <button onclick="startExperience()">Begin 💖</button>
+    <div class="music-note">🎵 Tap to start music</div>
+  </div>
+</div>
+
+<!-- Slide 2 : Quote -->
+<div class="slide">
+  <div class="card">
+    <div class="heart">❤️</div>
+    <p class="quote">
+      “Distance doesn’t separate hearts,<br>
+      it only proves how strong love really is.”
+    </p>
+    <button onclick="nextSlide()">Next 💫</button>
+  </div>
+</div>
+
+<!-- Slide 3 : Photos -->
+<div class="slide">
+  <div class="card">
+    <h2>Us 💞</h2>
+    <div class="photos">
+      <img src="photo1.jpg">
+      <img src="photo2.jpg">
+    </div>
+    <p>
+      Every moment apart<br>
+      brings us closer in ways words can’t.
+    </p>
+    <button onclick="nextSlide()">Next 🌹</button>
+  </div>
+</div>
+
+<!-- Slide 4 : Final -->
+<div class="slide">
+  <div class="card">
+    <h2>For You, <span class="glow">Sonal</span> ❤️</h2>
+    <p>
+      Until I can give you real roses,<br>
+      let these carry my love to you.
+    </p>
+    <button onclick="dropPetals()">Send Roses 🌹</button>
+  </div>
+</div>
+
+<script>
+let current=0;
+const slides=document.querySelectorAll('.slide');
+const music=document.getElementById('bgMusic');
+
+/* Typewriter */
+const text="I miss you more than words can ever say…";
+let i=0;
+function typeEffect(){
+  if(i<text.length){
+    document.getElementById("missText").innerHTML+=text.charAt(i);
+    i++;
+    setTimeout(typeEffect,80);
+  }
+}
+typeEffect();
+
+/* Start */
+function startExperience(){
+  music.play();
+  nextSlide();
+}
+
+/* Slide control */
+function nextSlide(){
+  slides[current].classList.remove('active');
+  current++;
+  slides[current].classList.add('active');
+}
+
+/* Roses */
+function dropPetals(){
+  for(let i=0;i<35;i++){
+    const petal=document.createElement('div');
+    petal.className='petal';
+    petal.innerText='🌹';
+    petal.style.left=Math.random()*100+'vw';
+    petal.style.animationDuration=2+Math.random()*3+'s';
+    document.body.appendChild(petal);
+    setTimeout(()=>petal.remove(),5000);
+  }
+}
+</script>
+
+</body>
+</html>
